@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Influencer Profile — SocialSift</title>
+  <meta name="description" content="Create and manage your influencer profile on SocialSift." />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────── -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="dashboard.html">Social<span>Sift</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="campaigns.html"><i class="bi bi-megaphone me-1"></i>Campaigns</a></li>
+          <li class="nav-item"><a class="nav-link" href="applications.html"><i class="bi bi-file-earmark-text me-1"></i>Applications</a></li>
+          <li class="nav-item"><a class="nav-link active" href="profile.html"><i class="bi bi-person me-1"></i>Profile</a></li>
+          <li class="nav-item d-none" id="adminNavItem"><a class="nav-link" href="admin.html"><i class="bi bi-shield-lock me-1"></i>Admin</a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item me-2"><span class="text-light" id="navUserName" style="font-size:.9rem;"></span></li>
+          <li class="nav-item"><button class="btn btn-sm btn-outline-light" id="logoutBtn"><i class="bi bi-box-arrow-right me-1"></i>Logout</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Page Content ───────────────────────────────────── -->
+  <div class="page-wrapper">
+
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-person me-2" style="color:#7c3aed;"></i>Influencer Profile</h1>
+    </div>
+
+    <!-- Alert area -->
+    <div id="alertBox"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="spinner-overlay">
+      <div class="spinner-border" role="status" style="color:#7c3aed;">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <div class="row g-4" id="profileContent" style="display:none;">
+
+      <!-- ── Left: Profile View Card ──────────────────── -->
+      <div class="col-md-4">
+        <div class="card text-center" id="profileViewCard">
+          <div class="card-body py-4">
+            <div class="profile-avatar" id="profileAvatar">?</div>
+            <h5 class="mb-1" id="profileName">—</h5>
+            <p class="text-muted mb-2" style="font-size:.85rem;" id="profileEmail">—</p>
+            <span class="badge bg-primary mb-3" id="profileCategory">—</span>
+            <div class="border-top pt-3 mt-1">
+              <div class="d-flex justify-content-center gap-4">
+                <div>
+                  <div style="font-size:1.4rem;font-weight:700;" id="profileFollowers">—</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);">Followers</div>
+                </div>
+                <div>
+                  <div style="font-size:1.4rem;font-weight:700;" id="profileId">—</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);">Profile ID</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Edit & Delete buttons for profile owner/admin -->
+          <div class="card-footer bg-white border-top d-none" id="profileActions">
+            <div class="d-flex gap-2 justify-content-center">
+              <button class="btn btn-sm btn-outline-primary" id="editProfileBtn">
+                <i class="bi bi-pencil me-1"></i>Edit
+              </button>
+              <button class="btn btn-sm btn-outline-danger" id="deleteProfileBtn">
+                <i class="bi bi-trash me-1"></i>Delete
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile not created yet message -->
+        <div class="card text-center d-none" id="noProfileCard">
+          <div class="card-body py-4">
+            <i class="bi bi-person-x" style="font-size:2.5rem;color:#cbd5e1;"></i>
+            <h6 class="mt-3">No Profile Found</h6>
+            <p class="text-muted" style="font-size:.875rem;">Create your influencer profile to start applying for campaigns.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Right: Profile Form ───────────────────────── -->
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-header" id="formTitle">Create Influencer Profile</div>
+          <div class="card-body">
+            <div id="formAlertBox"></div>
+            <form id="profileForm" novalidate>
+              <input type="hidden" id="profileIdHidden" />
+
+              <div class="mb-3">
+                <label for="profileBio" class="form-label">Bio</label>
+                <textarea id="profileBio" class="form-control" rows="4" placeholder="Tell brands about yourself..."></textarea>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="profileCategoryInput" class="form-label">Category</label>
+                  <select id="profileCategoryInput" class="form-select">
+                    <option value="">-- Select Category --</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Fitness">Fitness</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Gaming">Gaming</option>
+                    <option value="Education">Education</option>
+                    <option value="Business">Business</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="profileFollowersInput" class="form-label">Followers Count</label>
+                  <input type="number" id="profileFollowersInput" class="form-control" placeholder="e.g. 50000" min="0" />
+                </div>
+              </div>
+
+              <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+                  <span id="saveProfileSpinner" class="spinner-border spinner-border-sm me-2 d-none"></span>
+                  <i class="bi bi-save me-1"></i>Save Profile
+                </button>
+                <button type="button" class="btn btn-secondary d-none" id="cancelEditBtn">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ── All Profiles List (visible to everyone) ── -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <i class="bi bi-people me-2"></i>All Influencer Profiles
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table mb-0">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Followers</th>
+                  </tr>
+                </thead>
+                <tbody id="allProfilesBody">
+                  <tr><td colspan="4" class="text-center text-muted py-3">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end row -->
+  </div>
+
+  <!-- ── Delete Confirm Modal ───────────────────────────── -->
+  <div class="modal fade" id="deleteProfileModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Delete Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to delete your influencer profile?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteProfileBtn">
+            <span id="delProfileSpinner" class="spinner-border spinner-border-sm me-2 d-none"></span>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.8/dist/axios.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
